@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Update Cilium to 1.19.12 (fixes GHSA-3fcv-jvfp-m4q9) and kubectl to 1.37.4
+- Pin the Cilium version in the Dockerfile: the build no longer takes the latest release, which could be a newer minor version than the cluster's
+
 ## 0.1.2
 
 - Fix socket-level load balancing surviving addon restarts: clean stale BPF link pins before starting cilium-agent so programs attach to the current host root cgroup instead of a dead cgroup from a previous container instance

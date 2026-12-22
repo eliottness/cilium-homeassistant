@@ -1,13 +1,14 @@
 # Use the official Cilium image as base — includes clang, llvm, bpftool,
 # all BPF programs, libraries, and the agent binary.
-ARG CILIUM_VERSION=1.19.1
+# Keep the minor version of the cluster's Cilium.
+ARG CILIUM_VERSION=1.19.12
 FROM quay.io/cilium/cilium:v${CILIUM_VERSION}
 
 # Add tools needed by our addon scripts
 ARG TARGETARCH
 RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && KUBE_ARCH="${TARGETARCH}" \
-    && curl -fsSL "https://dl.k8s.io/release/v1.32.3/bin/linux/${KUBE_ARCH}/kubectl" -o /usr/bin/kubectl \
+    && curl -fsSL "https://dl.k8s.io/release/v1.37.4/bin/linux/${KUBE_ARCH}/kubectl" -o /usr/bin/kubectl \
     && chmod +x /usr/bin/kubectl \
     && rm -rf /var/lib/apt/lists/*
 
