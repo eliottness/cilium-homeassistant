@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Use Cilium 1.19.7. Do not install 0.1.3: its Cilium 1.19.12 needs kernel BTF, which HAOS does not ship, and cannot load its datapath
+
 ## 0.1.3
 
 - Update Cilium to 1.19.12 (fixes GHSA-3fcv-jvfp-m4q9) and kubectl to 1.37.4
